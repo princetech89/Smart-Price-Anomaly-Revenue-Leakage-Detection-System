@@ -1,0 +1,417 @@
+id: 22048757-e921-4980-a4bf-72ef7842aa6e
+name: Smart Price Anomaly & Revenue Leakage Detection System
+project_id: 97daabe8-ab98-495d-bcc5-3611617cb5f6
+global_imports: []
+python_global_imports: ''
+r_global_imports: ''
+requirements: []
+linux_packages: []
+environment_variables: []
+is_public: false
+organization_id: 2ce232b0-c87e-4456-81bf-22c7eaa92799
+layers:
+- blocks:
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Combines ML anomaly detection models into risk-scored ensemble and
+      quantifies financial impact of each transaction anomaly
+    height: 1000
+    id: 0135bb52-a35b-462f-955b-075ac9e284f4
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: risk_classification_and_impact
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 6000
+    y: 2800
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Validates anomaly detection models using temporal holdout with precision,
+      recall, F1-score, and revenue impact metrics
+    height: 1000
+    id: 1218b62e-8729-4b8b-8dd2-e82cd8021123
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: temporal_validation_and_metrics
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 8000
+    y: 2800
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Batch scans multiple transactions for price anomalies using isolation
+      forest, classifies risk levels, and returns scored results with revenue impact
+    height: 1000
+    id: 18f78d1c-0050-4940-94c2-00df6c65fcd6
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: api_batch_scan
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 6000
+    y: 7200
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Executes automated daily transaction monitoring workflow with data
+      validation, batch anomaly detection, KPI calculation, and generates actionable
+      summary report identifying pricing anomalies and revenue impact
+    height: 1000
+    id: 21b3a2dc-1c01-48e2-b9e9-2aa6e65c1970
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: daily_monitoring_workflow
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 8000
+    y: 7200
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Detects pricing anomalies using statistical Z-score analysis, scoring
+      transactions on pricing anomaly likelihood
+    height: 1000
+    id: 57eee102-8d7d-4fb1-80b7-5029cd47a36d
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: zscore_baseline_detection
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 4000
+    y: 2800
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Aggregates anomaly detection results into 7 JSON-ready data structures
+      (KPIs, trends, product leakage, risk distribution, anomaly explorer, detailed
+      lookup, model metrics) for web application backend.
+    height: 1000
+    id: 716f38d4-9ba7-44c5-9d0b-102e12a158ed
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: web_app_backend_api_data
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 12000
+    y: 2800
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Generates 10,500 synthetic retail transactions with pricing anomalies
+      for fraud detection testing
+    height: 1000
+    id: 8df05d46-5266-455b-b1c6-67d8f5e70de8
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: generate_synthetic_retail_data
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 0
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Renders interactive revenue leakage analytics dashboard with KPIs,
+      anomaly explorer table, detailed drill-down views, and model performance metrics
+    height: 1000
+    id: 9ee7df8e-b532-4f57-b60e-0f46044f4805
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: web_app_frontend
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 14000
+    y: 2800
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: 'Creates 4 charts: anomaly trends over time, feature distributions
+      (price gap/discount/revenue loss), anomaly type breakdown, and revenue loss
+      by store'
+    height: 1000
+    id: afb0d498-2fcd-4f1e-a3e0-82a15fdee571
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: visualize_dataset_analysis
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 4000
+    y: 0
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Refines anomaly scores with business rules for promotions, seasonal
+      products, bulk purchases, and weekend sales
+    height: 1000
+    id: b6d49d9e-0111-4b8b-bc7b-43958029437f
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: api_business_rules_engine
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 8000
+    y: 5800
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Creates reusable feature engineering functions for real-time and
+      batch anomaly detection APIs
+    height: 1000
+    id: c413d09f-17db-40fb-9e87-d128440c2a4d
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: api_feature_engineering_module
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 5800
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Creates pricing anomaly detection features including price gaps,
+      discounts, revenue loss, and temporal patterns for retail transactions
+    height: 1000
+    id: cc144cb6-dffa-4e3b-a185-0152d1dc0086
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: engineer_features
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 2000
+    y: 0
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Creates 6 professional dashboard visualizations comparing anomaly
+      detection models, risk distributions, revenue impact, and temporal patterns
+      with performance metrics
+    height: 1000
+    id: dbd3b889-a11f-4b82-98e7-7bb3081370d4
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: comprehensive_dashboard_visualizations
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 10000
+    y: 2800
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: API endpoint that aggregates anomaly detection KPIs with filtering
+      by date, store, product, and risk level
+    height: 1000
+    id: ea6c93d0-5220-43bb-aba5-200da7a8f26e
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: api_dashboard_metrics
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 8000
+    y: 4200
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Trains Isolation Forest model to detect pricing anomalies and assigns
+      anomaly scores
+    height: 1000
+    id: fa7896d0-e1e8-4bb5-be08-486f9117efca
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: isolation_forest_detection
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 4000
+    y: 1400
+  - auto_size: false
+    canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Real-time API endpoint that detects price anomalies for individual
+      transactions using trained Isolation Forest model with risk classification
+    height: 1000
+    id: fcf45c2f-2282-42a2-88b4-e74d8449b7af
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    name: api_detect_price_anomaly
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 6000
+    y: 5800
+  canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+  edges:
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: 04876c34-68c6-4331-9f6b-96e6246a3921
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: cc144cb6-dffa-4e3b-a185-0152d1dc0086
+    target: 57eee102-8d7d-4fb1-80b7-5029cd47a36d
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: 10a2929b-4fbb-4426-8e10-0be4b468d376
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: fcf45c2f-2282-42a2-88b4-e74d8449b7af
+    target: b6d49d9e-0111-4b8b-bc7b-43958029437f
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: 1797e158-89b2-4276-a14c-6c440235c92b
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: c413d09f-17db-40fb-9e87-d128440c2a4d
+    target: 18f78d1c-0050-4940-94c2-00df6c65fcd6
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: 21880e87-ebf4-4fa5-97bf-2c1ec39b30ce
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: 8df05d46-5266-455b-b1c6-67d8f5e70de8
+    target: cc144cb6-dffa-4e3b-a185-0152d1dc0086
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: 66fb72e8-020e-4693-9ddb-8c8da3540e0a
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: cc144cb6-dffa-4e3b-a185-0152d1dc0086
+    target: afb0d498-2fcd-4f1e-a3e0-82a15fdee571
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: 785ad212-7f2a-4a0a-957d-426855189ddd
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: fa7896d0-e1e8-4bb5-be08-486f9117efca
+    target: 0135bb52-a35b-462f-955b-075ac9e284f4
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: 7f8f06a3-6047-4206-b14a-1dfd148bbe45
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: dbd3b889-a11f-4b82-98e7-7bb3081370d4
+    target: 716f38d4-9ba7-44c5-9d0b-102e12a158ed
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: 99725b21-956e-49ce-a962-cb9439a66bed
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: 0135bb52-a35b-462f-955b-075ac9e284f4
+    target: ea6c93d0-5220-43bb-aba5-200da7a8f26e
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: ac44a3a6-683e-48ff-a117-feb583a5fcd6
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: 1218b62e-8729-4b8b-8dd2-e82cd8021123
+    target: dbd3b889-a11f-4b82-98e7-7bb3081370d4
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: bd60fbf9-2c4e-4c89-b7fd-5c4799247b4c
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: fa7896d0-e1e8-4bb5-be08-486f9117efca
+    target: 18f78d1c-0050-4940-94c2-00df6c65fcd6
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: c63d6fd8-8c24-45b2-b30a-5ea07bcacd8c
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: cc144cb6-dffa-4e3b-a185-0152d1dc0086
+    target: fa7896d0-e1e8-4bb5-be08-486f9117efca
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: c6b36652-1901-458a-9067-6448e0a0535e
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: fa7896d0-e1e8-4bb5-be08-486f9117efca
+    target: fcf45c2f-2282-42a2-88b4-e74d8449b7af
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: cd78dcca-3b45-435f-865b-dcb8f826b832
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: c413d09f-17db-40fb-9e87-d128440c2a4d
+    target: fcf45c2f-2282-42a2-88b4-e74d8449b7af
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: ce0b673f-d238-403d-9223-550c238d0430
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: 57eee102-8d7d-4fb1-80b7-5029cd47a36d
+    target: 0135bb52-a35b-462f-955b-075ac9e284f4
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: cf4d36c8-5132-4856-b296-9ec14580614c
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: 18f78d1c-0050-4940-94c2-00df6c65fcd6
+    target: 21b3a2dc-1c01-48e2-b9e9-2aa6e65c1970
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: e1d47bb4-03f7-4787-b501-f8f68402b766
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: 8df05d46-5266-455b-b1c6-67d8f5e70de8
+    target: 21b3a2dc-1c01-48e2-b9e9-2aa6e65c1970
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: f85d480d-2bee-4963-9f8c-ecb3ef22e1c3
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: 716f38d4-9ba7-44c5-9d0b-102e12a158ed
+    target: 9ee7df8e-b532-4f57-b60e-0f46044f4805
+  - canvas_id: 22048757-e921-4980-a4bf-72ef7842aa6e
+    id: fef68c86-68d3-4028-916b-f3d8b8536899
+    layer_id: 4322fba7-9097-4e48-9c64-5a270e78451a
+    source: 0135bb52-a35b-462f-955b-075ac9e284f4
+    target: 1218b62e-8729-4b8b-8dd2-e82cd8021123
+  id: 4322fba7-9097-4e48-9c64-5a270e78451a
+  name: Development
+  type: 1
+assets: []
